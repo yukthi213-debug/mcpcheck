@@ -26,7 +26,7 @@ jobs:
       - name: The scan must have failed and written SARIF
         run: |
           test "${{ steps.scan.outcome }}" = "failure"
-          node -e 'const s=require("./mcpcheck.sarif"); const n=s.runs[0].results.length; console.log(n+" SARIF results"); if(n<5) process.exit(1)'
+          node -e 'const s=JSON.parse(require("fs").readFileSync("mcpcheck.sarif","utf8")); const n=s.runs[0].results.length; console.log(n+" SARIF results"); if(n<5) process.exit(1)'
 
   safe-config-passes:
     runs-on: ubuntu-latest
