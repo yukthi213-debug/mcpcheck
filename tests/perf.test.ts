@@ -26,11 +26,19 @@ describe("performance", { timeout: 60_000 }, () => {
     expect(ms).toBeLessThan(2500);
   });
 
-  it("scales roughly linearly (2,000 tools take < 6x as long as 500)", async () => {
+  it("scales roughly linearly (2,000 tools take well under 16x as long as 500)", async () => {
+    // Best of 3 per size: a single sample on a busy CI runner (with coverage on) is too noisy.
+    const best = async (n: number) => {
+      const snap = largeSnapshot(n);
+      let min = Infinity;
+      for (let i = 0; i < 3; i++) min = Math.min(min, (await time(() => lint(snap))).ms);
+      return min;
+    };
     lint(largeSnapshot(200)); // warm up
-    const small = (await time(() => lint(largeSnapshot(500)))).ms;
-    const big = (await time(() => lint(largeSnapshot(2000)))).ms;
-    expect(big / Math.max(small, 1)).toBeLessThan(6 * 1.5); // linear would be 4x; quadratic would be 16x
+    const small = await best(500);
+    const big = await best(2000);
+    // Linear would be 4x and quadratic 16x; allow generous noise but still fail on quadratic growth.
+    expect(big / Math.max(small, 1)).toBeLessThan(10);
   });
 
   it("diffs and config-scans large inputs quickly", async () => {
