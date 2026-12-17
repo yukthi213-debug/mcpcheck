@@ -62,6 +62,10 @@ jobs:
 
 Commit `mcp-tools.json` once (`npx mcpcheck snapshot -o mcp-tools.json -- node dist/server.js`) and update it in the PR whenever a change is intentional.
 
+### Which mcpcheck version the Action runs
+
+By default the Action builds and runs the mcpcheck source of the ref you pinned (`@v0`, `@v0.3.0` or a commit SHA), so the Action and the scanner can never drift apart. To run a release from npm instead, set `version: 0.3.0` (or `latest`).
+
 ## Remote / staging servers
 
 ```yaml
