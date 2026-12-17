@@ -14,7 +14,7 @@ jobs:
   insecure-config-is-caught:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Scan the insecure example (expected to fail)
         id: scan
         continue-on-error: true
@@ -31,7 +31,7 @@ jobs:
   safe-config-passes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Scan the safe example
         uses: ./
         with:
@@ -41,7 +41,7 @@ jobs:
   server-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Lint the demo server (expected to report problems)
         id: lint
         continue-on-error: true
