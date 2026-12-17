@@ -15,7 +15,7 @@ import { DEFAULT_SANDBOX_IMAGE } from "./sandbox.js";
 import { loadSnapshot, openSession, resolveTarget, type Target } from "./snapshot.js";
 import type { LintResult, Rule, SeveritySetting } from "./types.js";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 
 const HELP = `mcpcheck ${VERSION}: lint, probe and secure MCP servers
 

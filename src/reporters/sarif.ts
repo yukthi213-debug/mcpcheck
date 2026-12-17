@@ -8,7 +8,7 @@ import { probeChecks } from "../probe/checks.js";
 import { rules } from "../rules/index.js";
 import type { CheckMeta, Finding, LintResult } from "../types.js";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 const INFO_URI = "https://github.com/yukthi213-debug/mcpcheck";
 const allMeta = (): Map<string, CheckMeta> => new Map<string, CheckMeta>([...rules, ...probeChecks, ...configRules].map((r) => [r.id, r]));
 

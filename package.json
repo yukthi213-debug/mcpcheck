@@ -1,6 +1,6 @@
 {
   "name": "mcpcheck",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Lint MCP servers and catch breaking tool changes: schema bugs, vague descriptions, unsafe tools, tool poisoning and leaked secrets.",
   "keywords": [
     "mcp",

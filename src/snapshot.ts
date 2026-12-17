@@ -10,7 +10,7 @@ export type Target =
   | { kind: "http"; url: string; headers?: Record<string, string> }
   | { kind: "stdio"; command: string; args: string[]; env?: Record<string, string>; cwd?: string; sandbox?: DockerSandbox };
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 
 /** Replace ${VAR} with environment values so secrets stay out of config files and shell history. */
 export function expandEnv(value: string, env: NodeJS.ProcessEnv = process.env): string {

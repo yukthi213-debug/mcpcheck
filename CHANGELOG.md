@@ -2,15 +2,13 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.3.1: cross-platform fixes and a self-tested Action
 
 - GitHub Action builds mcpcheck from the pinned action ref by default (`version` input now opt-in for npm).
 - Config reports use forward-slash paths on every platform, so GitHub annotations attach on Windows.
 - Output is flushed before exit (no truncated reports through pipes on macOS/Windows).
 - Requires Node.js 22+; CI tests Node 22 and 24 on Linux, macOS and Windows; ready for TypeScript 7.
 - New "Action self-test" workflow runs the Action against the example configs and demo server.
-
-## Unreleased
 
 ## 0.3.0: hardening
 
