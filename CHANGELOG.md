@@ -2,6 +2,11 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.3.3: published on npm
+
+- Published to npm as `@yukthi_213/mcpcheck` (npm blocks the unscoped name `mcpcheck` as too similar to an existing package). Run it with `npx @yukthi_213/mcpcheck`, or install it with `npm install -g @yukthi_213/mcpcheck` and use the `mcpcheck` command.
+- Release workflow: staged publishing for new packages and trusted publishing (OIDC, no stored token) for later versions.
+
 ## 0.3.2: GitHub Marketplace listing
 
 - Action listed on GitHub Marketplace as "mcpcheck MCP Security Scanner" (usage is unchanged: `uses: yukthi213-debug/mcpcheck@v0.3.2`).
