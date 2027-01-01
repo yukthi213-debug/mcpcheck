@@ -6,6 +6,7 @@
  * so every improvement or regression is a deliberate, reviewed change.
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { lint } from "../src/lint.js";
 import { rules } from "../src/rules/index.js";
 import type { SeveritySetting } from "../src/types.js";
@@ -73,7 +74,8 @@ export function report(results: Measured[]): string {
   return `${lines.join("\n")}\n`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// pathToFileURL handles Windows paths (D:\dev\...), which a plain "file://" + path does not.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const results = measure();
   const md = report(results);
   if (process.argv.includes("--write")) {
