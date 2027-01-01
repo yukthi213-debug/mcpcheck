@@ -2,6 +2,13 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.4.1: verified on real servers, broader secret detection, fixes in every report
+
+- **Independent testing on 17 real MCP servers** never used in development (369 tools, run offline): 23 of 25 high/medium findings confirmed by hand; one critical false alarm (Shopify) found and fixed. See [docs/independent-testing.md](docs/independent-testing.md).
+- **Secret detection:** 39-format stress test with random keys (`npm run verify:secrets`). Fully caught formats 22 → 38; false alarms on legitimate look-alikes 3 → 0. New: GitLab, Anthropic (own label), AWS secret keys, Slack webhooks, Google OAuth secrets, SendGrid, npm, PyPI, Discord, Telegram, DigitalOcean, Shopify, Databricks, Mailgun, PGP/encrypted private keys, hard-coded `password=`/`api_key:` values. Documentation placeholders (AWS sample keys, `sk-xxxx`, `user:password@localhost`) are ignored. Two corpus cases (AWS sample keys) relabelled as harmless, disclosed in docs/accuracy.md.
+- **Remediation:** every check now has a "How to fix", shown in the HTML report (per rule and per finding, with an example), SARIF help text and docs/rules.md.
+- HTML report: tool names no longer wrap mid-word.
+
 ## 0.4.0: independent benchmark, stronger detection, risk levels, HTML reports
 
 - **Independent benchmark.** Prompt-injection detection is now scored on MCPTox (AAAI 2026, CC BY 4.0): 485 published tool-poisoning attacks and 362 real tools from 45 real MCP servers. Rules were developed on a 30% dev split only. Held-out test split: **6.0% → 91.2% of attacks caught, 0 false alarms on 260 real tools**. Reproduce with `npm run benchmark`; method, per-risk results and limits in [docs/benchmark.md](docs/benchmark.md).

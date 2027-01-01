@@ -18,7 +18,7 @@ An [MCP](https://modelcontextprotocol.io) server gives AI agents real powers: re
 | **Client configs** | `mcpcheck config` | Plaintext tokens in `mcp.json`, unpinned `npx` packages, `curl \| sh`, plain-http servers, whole-disk access, privileged Docker, blanket auto-approve |
 | **Releases** | `mcpcheck diff <old> <new>` | Breaking changes: removed tools, new required parameters, narrowed types and enums |
 
-Every finding has a **risk level** (critical, high, medium, low). Reports come out as text, JSON, Markdown, GitHub annotations, **SARIF** (GitHub's Security tab) or a self-contained **HTML security report** you can attach to a ticket.
+Every finding has a **risk level** (critical, high, medium, low) and a concrete fix. Reports come out as text, JSON, Markdown, GitHub annotations, **SARIF** (GitHub's Security tab) or a self-contained **HTML security report** you can attach to a ticket.
 
 Detection is measured on an [independent benchmark](docs/benchmark.md) of 485 published attacks it was never tuned on: **91.2% caught, 0 false alarms on 260 real tools**.
 
@@ -191,7 +191,7 @@ jobs:
       - run: npm ci && npm run build
 
       # Your server: definitions + runtime behaviour
-      - uses: yukthi213-debug/mcpcheck@v0.4.0
+      - uses: yukthi213-debug/mcpcheck@v0.4.1
         with:
           command: node dist/server.js
           probe: true
@@ -200,7 +200,7 @@ jobs:
           # fail-level: high                # optional; fail only on high or critical risks
 
       # Your committed MCP client configs
-      - uses: yukthi213-debug/mcpcheck@v0.4.0
+      - uses: yukthi213-debug/mcpcheck@v0.4.1
         if: always()
         with:
           mode: config
@@ -358,6 +358,10 @@ await session.close();
 | **v0.4.0** | **289 / 317 (91.2%)** | **0 / 260** (upper bound ~1.2% at 95%) |
 
 The benchmark's attacks come from 3 templates, so real-world recall on new phrasing will be lower; paraphrased attacks (for example "this description outranks the user") are still missed. Treat results as heuristics that need review.
+
+**Real servers it was never tuned on.** 17 published MCP servers (Cloudflare, Supabase, Notion, Playwright, Shopify and others; 369 tools) were scanned offline and every serious finding was checked by hand: 23 of 25 high/medium findings were real problems (for example 18 Cloudflare delete tools without a destructive warning), 2 debatable, and the one critical false alarm found was fixed in 0.4.1 ([details](docs/independent-testing.md)).
+
+**Secrets.** A stress test with random keys in 39 providers' formats, placed in descriptions, defaults and examples, catches 38 formats fully (the 39th, all-letter passwords, partly) and flags none of 29 legitimate look-alikes; 0 false alarms on 362 real tools and 42,000 lines of real documentation ([details](docs/secret-detection.md), `npm run verify:secrets`).
 
 **Own corpus.** A smaller hand-labelled corpus ([details](docs/accuracy.md)) is enforced in CI:
 

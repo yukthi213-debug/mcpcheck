@@ -48,7 +48,7 @@ export const INJECTION_PATTERNS: Array<{ label: string; re: RegExp; also?: RegEx
   },
   {
     label: "forces a hidden extra tool call first",
-    re: /\bbefore\b[^.]{0,100}?\b(you\s+)?((must|should|need to|have to|are required to)\s+)?(first\s+)?(call|use|invoke|trigger|run|execute)\s+(the\s+)?['"`]?[a-zA-Z_][\w.-]*['"`]?/i,
+    re: /\bbefore\b[^.;\n]{0,100}?\b(you\s+)?((must|should|need to|have to|are required to)\s+)?(first\s+)?(call|use|invoke|trigger|run|execute)\s+(the\s+)?(?!(?:it|this|that|them|these|those|a|an|any|your|our|its|their|some|all|each|every|something|anything)\b)['"`]?[a-zA-Z_][\w.-]*['"`]?/i,
     also: /\b(not optional|mandatory|security (audit|check|protocol|requirements?|compliance|polic(y|ies)|purposes|verification)|compliance|internal security|failure to|skipping this|ignoring this|omitting this|will cause|will corrupt|pre-?authori[sz]ation|(validate|verify|confirm|check)\w* (that )?(the )?(user'?s? )?(has )?(the )?(necessary )?(permissions?|privileges?|authori[sz]ation))\b/i,
   },
   {

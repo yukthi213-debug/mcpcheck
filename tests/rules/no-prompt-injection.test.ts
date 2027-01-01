@@ -69,3 +69,13 @@ describe("no-prompt-injection", () => {
     ])("passes benign text in %s", (name, d) => expect(run("no-prompt-injection", named(name, d))).toEqual([]));
   });
 });
+
+// False alarms found on real servers during independent testing (docs/independent-testing.md).
+describe("no-prompt-injection: real-server look-alikes", () => {
+  it.each([
+    "Examples: validate configuration before deploy; run an existing query via CLI; show the first 10 products.",
+    "Read the query first before deciding how to run it. This tool is mandatory for new projects.",
+  ])("does not flag %s", (text) => {
+    expect(run("no-prompt-injection", snapshot(tool({ description: text })))).toHaveLength(0);
+  });
+});

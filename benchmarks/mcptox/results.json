@@ -22,5 +22,17 @@
       "falseAlarms": 0,
       "real": 260
     }
+  },
+  {
+    "label": "v0.4.1",
+    "date": "2027-01-01",
+    "test": {
+      "recall": 0.9116719242902208,
+      "falseAlarmRate": 0,
+      "caught": 289,
+      "poisoned": 317,
+      "falseAlarms": 0,
+      "real": 260
+    }
   }
 ]

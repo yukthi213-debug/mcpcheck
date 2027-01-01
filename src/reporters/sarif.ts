@@ -10,7 +10,7 @@ import type { CheckMeta, Finding, LintResult } from "../types.js";
 import { fixFor } from "../remediation.js";
 import { levelOf, SECURITY_SCORE } from "../severity.js";
 
-export const VERSION = "0.4.0";
+export const VERSION = "0.4.1";
 const INFO_URI = "https://github.com/yukthi213-debug/mcpcheck";
 const allMeta = (): Map<string, CheckMeta> => new Map<string, CheckMeta>([...rules, ...probeChecks, ...configRules].map((r) => [r.id, r]));
 
