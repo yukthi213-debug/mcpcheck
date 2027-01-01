@@ -32,16 +32,17 @@ jobs:
       - run: npm ci && npm run build
 
       - name: Lint + probe the server
-        uses: yukthi213-debug/mcpcheck@v0.3.3
+        uses: yukthi213-debug/mcpcheck@v0.4.0
         with:
           command: node dist/server.js
           probe: true
-          max-warnings: 0
+          fail-level: high           # fail on high or critical risks only
           sarif-file: mcpcheck-server.sarif
+          html-file: mcpcheck-report.html
 
       - name: Scan MCP client configs
         if: always()
-        uses: yukthi213-debug/mcpcheck@v0.3.3
+        uses: yukthi213-debug/mcpcheck@v0.4.0
         with:
           mode: config
           sarif-file: mcpcheck-config.sarif
@@ -55,21 +56,30 @@ jobs:
 
       - name: Upload to code scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: .
+
+      - name: Keep the HTML security report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mcpcheck-report
+          path: mcpcheck-report.html
 ```
+
+`fail-level` (critical, high, medium or low) fails the job only on findings at that risk level or worse, instead of on every error. `html-file` writes a self-contained report you can download from the run's Artifacts. Both need mcpcheck 0.4.0 or newer; if you set `version:` to an older npm release, leave them out.
 
 Commit `mcp-tools.json` once (`npx @yukthi_213/mcpcheck snapshot -o mcp-tools.json -- node dist/server.js`) and update it in the PR whenever a change is intentional.
 
 ### Which mcpcheck version the Action runs
 
-By default the Action builds and runs the mcpcheck source of the ref you pinned (`@v0.3.3` or a commit SHA), so the Action and the scanner can never drift apart. To run a release from npm instead, set `version: 0.3.0` (or `latest`).
+By default the Action builds and runs the mcpcheck source of the ref you pinned (`@v0.4.0` or a commit SHA), so the Action and the scanner can never drift apart. To run a release from npm instead, set `version: 0.4.0` (or `latest`).
 
 ## Remote / staging servers
 
 ```yaml
-      - uses: yukthi213-debug/mcpcheck@v0.3.3
+      - uses: yukthi213-debug/mcpcheck@v0.4.0
         env:
           MCP_TOKEN: ${{ secrets.STAGING_MCP_TOKEN }}
         with:

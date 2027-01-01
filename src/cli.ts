@@ -16,7 +16,7 @@ import { DEFAULT_SANDBOX_IMAGE } from "./sandbox.js";
 import { loadSnapshot, openSession, resolveTarget, type Target } from "./snapshot.js";
 import type { LintResult, Rule, SeveritySetting } from "./types.js";
 
-const VERSION = "0.3.3";
+const VERSION = "0.4.0";
 
 const HELP = `mcpcheck ${VERSION}: lint, probe and secure MCP servers
 
@@ -82,13 +82,13 @@ Options
 Exit codes: 0 = ok, 1 = problems found, 2 = could not run
 
 Examples
-  npx mcpcheck -- node dist/server.js
-  npx mcpcheck probe -- node dist/server.js
-  npx mcpcheck https://mcp.example.com/mcp -H "Authorization: Bearer \${TOKEN}" --probe
-  npx mcpcheck config
-  npx mcpcheck config --global
-  npx mcpcheck -f sarif -o mcpcheck.sarif -- node dist/server.js
-  npx mcpcheck diff main-tools.json mcp-tools.json --format markdown
+  npx @yukthi_213/mcpcheck -- node dist/server.js
+  npx @yukthi_213/mcpcheck probe -- node dist/server.js
+  npx @yukthi_213/mcpcheck https://mcp.example.com/mcp -H "Authorization: Bearer \${TOKEN}" --probe
+  npx @yukthi_213/mcpcheck config
+  npx @yukthi_213/mcpcheck config --global
+  npx @yukthi_213/mcpcheck -f sarif -o mcpcheck.sarif -- node dist/server.js
+  npx @yukthi_213/mcpcheck diff main-tools.json mcp-tools.json --format markdown
 `;
 
 class UsageError extends Error {}

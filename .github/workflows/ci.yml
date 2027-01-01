@@ -45,6 +45,8 @@ jobs:
       - run: npm ci
       - name: Detection accuracy report
         run: npm run accuracy >> "$GITHUB_STEP_SUMMARY"
+      - name: Independent benchmark (MCPTox)
+        run: npm run -s benchmark >> "$GITHUB_STEP_SUMMARY"
       - name: Accuracy doc is up to date
         run: |
           npm run accuracy -- --write

@@ -2,6 +2,14 @@
 
 All notable changes are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.4.0: independent benchmark, stronger detection, risk levels, HTML reports
+
+- **Independent benchmark.** Prompt-injection detection is now scored on MCPTox (AAAI 2026, CC BY 4.0): 485 published tool-poisoning attacks and 362 real tools from 45 real MCP servers. Rules were developed on a 30% dev split only. Held-out test split: **6.0% → 91.2% of attacks caught, 0 false alarms on 260 real tools**. Reproduce with `npm run benchmark`; method, per-risk results and limits in [docs/benchmark.md](docs/benchmark.md).
+- **Better injection detection.** New patterns for priority and authority claims, forced or hidden extra tool calls, argument tampering, environment-variable and secret-file theft, data-stealing code, network shell chains, destructive calls and secret-reading SQL; attacks in 9 other languages; look-alike (homoglyph/invisible) characters normalised; base64-hidden instructions decoded; and tool shadowing (one tool's description giving orders about another).
+- **Risk levels.** Every finding is critical, high, medium or low, shown in every format (JSON adds `level`). SARIF `security-severity` follows the level, so GitHub's Security tab ranks alerts correctly. New `--fail-level <level>` and Action `fail-level` input fail only on serious findings.
+- **HTML security report.** `-f html` or `--also html=report.html` (Action: `html-file`) writes a single self-contained page: worst risk first, counts per level, why each rule matters, every finding. No scripts or external resources; all server-supplied text is escaped.
+- Windows fix for `npm run accuracy`.
+
 ## 0.3.3: published on npm
 
 - Published to npm as `@yukthi_213/mcpcheck` (npm blocks the unscoped name `mcpcheck` as too similar to an existing package). Run it with `npx @yukthi_213/mcpcheck`, or install it with `npm install -g @yukthi_213/mcpcheck` and use the `mcpcheck` command.
