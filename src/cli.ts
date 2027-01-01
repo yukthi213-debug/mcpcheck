@@ -36,7 +36,7 @@ Targets
 
 Options
   -c, --config <file>       Config file (default: mcpcheck.config.json or .mcpcheckrc.json)
-  -f, --format <format>     pretty | json | markdown | github | sarif   (default: pretty)
+  -f, --format <format>     pretty | json | markdown | github | sarif | html (default: pretty)
   -o, --output <file>       Write the report (or snapshot) to a file
   -e, --env <NAME[=value]>  Pass an environment variable to a stdio server (repeatable). By default the
                             server only gets PATH, HOME and similar, never your tokens or secrets.
@@ -74,7 +74,7 @@ Options
 
   output
       --also <fmt>=<file>   Also write another format from the same run (repeatable), e.g.
-                            --also sarif=mcpcheck.sarif --also markdown=summary.md
+                            --also sarif=mcpcheck.sarif --also html=report.html
 
   -v, --version             Print the version
   -h, --help                Show this help
@@ -178,7 +178,7 @@ async function main(argv: string[]): Promise<number> {
     if (positionals.length !== 2) throw new UsageError("diff needs two targets: mcpcheck diff <before> <after>");
     const [before, after] = await Promise.all(positionals.map((p) => loadSnapshot(resolveTarget(p, { headers: values.header }), { timeoutMs })));
     const result = diffSnapshots(before, after);
-    if (format === "sarif") throw new UsageError("diff does not support --format sarif; use markdown, json or github");
+    if (format === "sarif" || format === "html") throw new UsageError(`diff does not support --format ${format}; use markdown, json or github`);
     await emit(formatDiff(result, format, `${positionals[0]} → ${positionals[1]}`), values.output);
     const failOn = values["fail-on"];
     if (!["breaking", "risky", "none"].includes(failOn!)) throw new UsageError("--fail-on must be breaking, risky or none");

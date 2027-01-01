@@ -38,6 +38,9 @@ inputs:
   fail-level:
     description: "Fail only on findings at this risk level or worse: critical, high, medium or low. Default: fail on any error."
     required: false
+  html-file:
+    description: "Also write a self-contained HTML security report to this path (upload it with actions/upload-artifact)."
+    required: false
   sarif-file:
     description: "Also write a SARIF report to this path (upload it with github/codeql-action/upload-sarif)."
     required: false
@@ -79,6 +82,7 @@ runs:
         INPUT_CONFIG: ${{ inputs.config }}
         INPUT_MAX_WARNINGS: ${{ inputs.max-warnings }}
         INPUT_FAIL_LEVEL: ${{ inputs.fail-level }}
+        INPUT_HTML_FILE: ${{ inputs.html-file }}
         INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
         INPUT_VERSION: ${{ inputs.version }}
         ACTION_PATH: ${{ github.action_path }}
@@ -88,6 +92,7 @@ runs:
         [ -n "$INPUT_CONFIG" ] && args+=(--config "$INPUT_CONFIG")
         [ -n "$INPUT_MAX_WARNINGS" ] && args+=(--max-warnings "$INPUT_MAX_WARNINGS")
         [ -n "$INPUT_FAIL_LEVEL" ] && args+=(--fail-level "$INPUT_FAIL_LEVEL")
+        [ -n "$INPUT_HTML_FILE" ] && args+=(--also "html=$INPUT_HTML_FILE")
         summary="$(mktemp)"
         args+=(--also "markdown=$summary")
         if [ -n "$INPUT_SARIF_FILE" ]; then

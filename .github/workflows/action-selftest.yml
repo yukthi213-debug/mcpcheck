@@ -23,9 +23,11 @@ jobs:
           mode: config
           files: examples/configs/insecure.cursor-mcp.json
           sarif-file: mcpcheck.sarif
-      - name: The scan must have failed and written SARIF
+          html-file: mcpcheck-report.html
+      - name: The scan must have failed and written SARIF and an HTML report
         run: |
           test "${{ steps.scan.outcome }}" = "failure"
+          grep -q "Highest risk: CRITICAL" mcpcheck-report.html
           node -e 'const s=JSON.parse(require("fs").readFileSync("mcpcheck.sarif","utf8")); const n=s.runs[0].results.length; console.log(n+" SARIF results"); if(n<5) process.exit(1)'
 
   safe-config-passes:
@@ -37,6 +39,17 @@ jobs:
         with:
           mode: config
           files: examples/configs/safe.vscode-mcp.json
+
+  fail-level-ignores-lower-risks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint the demo server with its critical rules off; only lower risks remain, so fail-level high passes
+        uses: ./
+        with:
+          command: node examples/demo-server.mjs
+          config: examples/configs/no-critical.mcpcheck.json
+          fail-level: high
 
   server-lint:
     runs-on: ubuntu-latest

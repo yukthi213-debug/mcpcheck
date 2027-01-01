@@ -2,11 +2,12 @@ import { configRules } from "../config-rules/index.js";
 import type { DiffResult } from "../diff.js";
 import { probeChecks } from "../probe/checks.js";
 import { ruleMap } from "../rules/index.js";
-import { toSarif, type SarifOptions } from "./sarif.js";
+import { toHtml } from "./html.js";
+import { toSarif, VERSION, type SarifOptions } from "./sarif.js";
 import { countLevels, LEVELS, levelOf, type Level } from "../severity.js";
 import type { Finding, LintResult, Severity } from "../types.js";
 
-export const FORMATS = ["pretty", "json", "markdown", "github", "sarif"] as const;
+export const FORMATS = ["pretty", "json", "markdown", "github", "sarif", "html"] as const;
 export type Format = (typeof FORMATS)[number];
 
 const useColor = () => process.stdout.isTTY && !process.env.NO_COLOR && process.env.TERM !== "dumb";
@@ -43,6 +44,8 @@ export function formatLint(result: LintResult, format: Format, target: string, o
       return toSarif([result], { defaultLocation: opts.sarif?.defaultLocation ?? target, serverName: opts.sarif?.serverName ?? result.server?.name });
     case "json":
       return JSON.stringify({ target, kind: opts.kind ?? "lint", ...result, levels: countLevels(result.findings), findings: result.findings.map((f) => ({ ...f, level: levelOf(f.ruleId, f.severity) })) }, null, 2);
+    case "html":
+      return toHtml(result, target, { kind: opts.kind, version: VERSION, docsUrl });
     case "markdown":
       return lintMarkdown(result, target, opts.kind);
     case "github":
@@ -116,6 +119,7 @@ function lintGithub(r: LintResult, target: string, kind = "lint"): string {
 }
 
 export function formatDiff(d: DiffResult, format: Format, label: string): string {
+  if (format === "html") throw new Error("diff does not support --format html; use markdown, json or github");
   if (format === "json") return JSON.stringify({ target: label, ...d }, null, 2);
   if (format === "markdown") {
     const icon = { breaking: "🔴 breaking", risky: "🟡 risky", safe: "🟢 safe" };

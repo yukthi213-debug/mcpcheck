@@ -8,7 +8,7 @@ describe("version", () => {
   const pkg = JSON.parse(read("package.json")).version as string;
 
   it.each(["src/cli.ts", "src/reporters/sarif.ts", "src/snapshot.ts"])("%s matches package.json", (file) => {
-    expect(read(file)).toContain(`const VERSION = "${pkg}";`);
+    expect(read(file)).toMatch(new RegExp(`const VERSION = "${pkg.replace(/\./g, "\\.")}";`));
   });
 
   it("has a CHANGELOG entry", () => {

@@ -38,6 +38,9 @@ const HIGH = new Set([
 let metaCache: Map<string, CheckMeta> | undefined;
 const meta = () => (metaCache ??= new Map<string, CheckMeta>([...rules, ...probeChecks, ...configRules].map((r) => [r.id, r])));
 
+/** Metadata (description, rationale, category) of a built-in check, if there is one. */
+export const ruleMeta = (ruleId: string): CheckMeta | undefined => meta().get(ruleId);
+
 /** The risk level of a rule. Plugins and unknown rules fall back to their category and severity. */
 export function levelOf(ruleId: string, severity?: Severity): Level {
   if (CRITICAL.has(ruleId)) return "critical";
