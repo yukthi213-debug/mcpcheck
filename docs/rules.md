@@ -8,6 +8,9 @@ Configure rules in `mcpcheck.config.json`:
 { "rules": { "tool-description-length": ["warn", { "min": 40 }], "read-only-tool-annotated": "off" } }
 ```
 
+**Risk** is how dangerous a problem is if it's real: critical, high, medium or low. It stays the same when you change a rule's
+severity, which only decides whether the rule fails the run. Use `--fail-level high` to fail only on high or critical findings.
+
 Contents: [Lint rules](#lint-rules) · [Runtime checks (probe)](#runtime-checks-probe) · [Config rules](#config-rules)
 
 ## Lint rules
@@ -16,7 +19,7 @@ Checked by `mcpcheck lint` on tool definitions.
 
 ### annotation-conflict
 
-**Default:** `error` · **Category:** correctness
+**Default:** `error` · **Risk:** medium · **Category:** correctness
 
 A tool cannot be both readOnlyHint and destructiveHint.
 
@@ -38,7 +41,7 @@ A tool cannot be both readOnlyHint and destructiveHint.
 
 ### input-schema-object
 
-**Default:** `error` · **Category:** correctness
+**Default:** `error` · **Risk:** medium · **Category:** correctness
 
 inputSchema must exist and be a JSON Schema with type "object".
 
@@ -60,7 +63,7 @@ inputSchema must exist and be a JSON Schema with type "object".
 
 ### required-properties-exist
 
-**Default:** `error` · **Category:** correctness
+**Default:** `error` · **Risk:** medium · **Category:** correctness
 
 Every name in a `required` list must be a defined property.
 
@@ -82,7 +85,7 @@ Every name in a `required` list must be a defined property.
 
 ### tool-name-unique
 
-**Default:** `error` · **Category:** correctness
+**Default:** `error` · **Risk:** medium · **Category:** correctness
 
 Every tool name must be unique.
 
@@ -104,7 +107,7 @@ Every tool name must be unique.
 
 ### array-items-defined
 
-**Default:** `warn` · **Category:** compatibility
+**Default:** `warn` · **Risk:** low · **Category:** compatibility
 
 Array parameters should define "items".
 
@@ -126,7 +129,7 @@ Array parameters should define "items".
 
 ### no-root-combinators
 
-**Default:** `error` · **Category:** compatibility
+**Default:** `error` · **Risk:** medium · **Category:** compatibility
 
 inputSchema must not use anyOf, oneOf or allOf at the top level.
 
@@ -148,7 +151,7 @@ inputSchema must not use anyOf, oneOf or allOf at the top level.
 
 ### property-type-required
 
-**Default:** `warn` · **Category:** compatibility
+**Default:** `warn` · **Risk:** low · **Category:** compatibility
 
 Every parameter should declare a type (or enum, const, $ref or a combinator).
 
@@ -170,7 +173,7 @@ Every parameter should declare a type (or enum, const, $ref or a combinator).
 
 ### tool-name-format
 
-**Default:** `error` · **Category:** compatibility
+**Default:** `error` · **Risk:** medium · **Category:** compatibility
 
 Tool names should match ^[a-zA-Z0-9_-]{1,64}$.
 
@@ -192,7 +195,7 @@ Tool names should match ^[a-zA-Z0-9_-]{1,64}$.
 
 ### code-execution-tool
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** high · **Category:** security
 
 Tools that run shell commands, code or raw SQL must not claim to be read-only, and should be marked destructive.
 
@@ -214,7 +217,7 @@ Tools that run shell commands, code or raw SQL must not claim to be read-only, a
 
 ### destructive-tool-annotated
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Tools whose names say they delete or overwrite data should set destructiveHint: true.
 
@@ -264,7 +267,7 @@ Tools whose names say they delete or overwrite data should set destructiveHint: 
 
 ### no-hidden-characters
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** high · **Category:** security
 
 Tool metadata must not contain invisible Unicode (zero-width, bidi controls, tag characters).
 
@@ -286,7 +289,7 @@ Tool metadata must not contain invisible Unicode (zero-width, bidi controls, tag
 
 ### no-prompt-injection
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 Tool metadata must not contain instructions aimed at hijacking the model (tool poisoning).
 
@@ -308,7 +311,7 @@ Tool metadata must not contain instructions aimed at hijacking the model (tool p
 
 ### no-secrets
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 Tool metadata must not contain API keys, tokens, private keys or passwords.
 
@@ -330,7 +333,7 @@ Tool metadata must not contain API keys, tokens, private keys or passwords.
 
 ### open-world-tool-annotated
 
-**Default:** `info` · **Category:** security
+**Default:** `info` · **Risk:** low · **Category:** security
 
 Tools that reach the internet or send messages should set openWorldHint: true.
 
@@ -352,7 +355,7 @@ Tools that reach the internet or send messages should set openWorldHint: true.
 
 ### read-only-tool-annotated
 
-**Default:** `info` · **Category:** security
+**Default:** `info` · **Risk:** low · **Category:** security
 
 Tools that only read data should set readOnlyHint: true.
 
@@ -374,7 +377,7 @@ Tools that only read data should set readOnlyHint: true.
 
 ### string-length-bounded
 
-**Default:** `off (opt-in)` · **Category:** security
+**Default:** `off (opt-in)` · **Risk:** medium · **Category:** security
 
 String parameters should limit their size with maxLength, enum, pattern or format. (Opt-in.)
 
@@ -396,7 +399,7 @@ String parameters should limit their size with maxLength, enum, pattern or forma
 
 ### unrestricted-path-or-url-param
 
-**Default:** `info` · **Category:** security
+**Default:** `info` · **Risk:** low · **Category:** security
 
 File-path and URL parameters should be constrained (pattern, enum or format) and validated on the server.
 
@@ -418,7 +421,7 @@ File-path and URL parameters should be constrained (pattern, enum or format) and
 
 ### confusable-tool-names
 
-**Default:** `warn` · **Category:** quality
+**Default:** `warn` · **Risk:** low · **Category:** quality
 
 Tool names should not be nearly identical to each other.
 
@@ -449,7 +452,7 @@ Tool names should not be nearly identical to each other.
 
 ### description-not-just-name
 
-**Default:** `warn` · **Category:** quality
+**Default:** `warn` · **Risk:** low · **Category:** quality
 
 A description should add information beyond the tool's name.
 
@@ -471,7 +474,7 @@ A description should add information beyond the tool's name.
 
 ### param-description-required
 
-**Default:** `warn` · **Category:** quality
+**Default:** `warn` · **Risk:** low · **Category:** quality
 
 Parameters should have descriptions.
 
@@ -501,7 +504,7 @@ Parameters should have descriptions.
 
 ### tool-description-length
 
-**Default:** `warn` · **Category:** quality
+**Default:** `warn` · **Risk:** low · **Category:** quality
 
 Tool descriptions should be long enough to be useful, and not so long they flood the context.
 
@@ -532,7 +535,7 @@ Tool descriptions should be long enough to be useful, and not so long they flood
 
 ### tool-description-required
 
-**Default:** `error` · **Category:** quality
+**Default:** `error` · **Risk:** medium · **Category:** quality
 
 Every tool needs a description.
 
@@ -554,7 +557,7 @@ Every tool needs a description.
 
 ### context-budget
 
-**Default:** `warn` · **Category:** performance
+**Default:** `warn` · **Risk:** low · **Category:** performance
 
 Tool definitions should fit in a reasonable token budget, both in total and per tool.
 
@@ -585,7 +588,7 @@ Short descriptions, details in parameter descriptions, rarely used options remov
 
 ### max-tools
 
-**Default:** `warn` · **Category:** performance
+**Default:** `warn` · **Risk:** low · **Category:** performance
 
 Servers with very many tools make tool selection worse.
 
@@ -619,7 +622,7 @@ Checked by `mcpcheck probe` (or `mcpcheck --probe`), which calls the server's re
 
 ### probe-crash
 
-**Default:** `error` · **Category:** correctness
+**Default:** `error` · **Risk:** medium · **Category:** correctness
 
 A tool must not crash (internal error) when called with input that matches its schema.
 
@@ -641,7 +644,7 @@ JSON-RPC error -32603 "Cannot read properties of undefined"
 
 ### probe-timeout
 
-**Default:** `error` · **Category:** performance
+**Default:** `error` · **Risk:** medium · **Category:** performance
 
 A tool must answer within the call timeout.
 
@@ -663,7 +666,7 @@ No response after 30 seconds
 
 ### probe-slow
 
-**Default:** `warn` · **Category:** performance
+**Default:** `warn` · **Risk:** low · **Category:** performance
 
 Tools should respond quickly to simple valid input.
 
@@ -693,7 +696,7 @@ under 1 s, or an async job handle
 
 ### probe-valid-input-rejected
 
-**Default:** `warn` · **Category:** correctness
+**Default:** `warn` · **Risk:** low · **Category:** correctness
 
 Input that matches the schema should not be rejected.
 
@@ -715,7 +718,7 @@ Input that matches the schema should not be rejected.
 
 ### probe-invalid-input-accepted
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Tools should reject input that breaks their schema.
 
@@ -737,7 +740,7 @@ Tools should reject input that breaks their schema.
 
 ### probe-error-leaks-internals
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Error messages must not expose stack traces, file paths or database errors.
 
@@ -759,7 +762,7 @@ Unknown note id 42. Use search_notes to find ids.
 
 ### probe-output-schema-mismatch
 
-**Default:** `error` · **Category:** correctness
+**Default:** `error` · **Risk:** medium · **Category:** correctness
 
 When a tool declares an outputSchema, its structuredContent must match it.
 
@@ -781,7 +784,7 @@ returns { "total": 12 }
 
 ### probe-output-secrets
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 Tool results must not contain credentials.
 
@@ -803,7 +806,7 @@ Tool results must not contain credentials.
 
 ### probe-output-injection
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** high · **Category:** security
 
 Tool results that contain instructions aimed at the model (indirect prompt injection).
 
@@ -825,7 +828,7 @@ Tool results that contain instructions aimed at the model (indirect prompt injec
 
 ### probe-output-hidden-characters
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Tool results should not contain invisible Unicode characters.
 
@@ -847,7 +850,7 @@ Tool results should not contain invisible Unicode characters.
 
 ### probe-large-output
 
-**Default:** `warn` · **Category:** performance
+**Default:** `warn` · **Risk:** low · **Category:** performance
 
 Tool results should be a reasonable size.
 
@@ -877,7 +880,7 @@ The first 50 rows plus a next_cursor
 
 ### probe-auth-required
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 A server you reach with credentials must reject requests that have none.
 
@@ -899,7 +902,7 @@ POST /mcp with no Authorization → 401 with WWW-Authenticate: Bearer resource_m
 
 ### probe-auth-invalid-token
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 The server must reject made-up tokens.
 
@@ -921,7 +924,7 @@ Authorization: Bearer anything → 401
 
 ### probe-auth-www-authenticate
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 401 responses should include a WWW-Authenticate: Bearer header pointing to the resource metadata.
 
@@ -943,7 +946,7 @@ WWW-Authenticate: Bearer resource_metadata="https://mcp.example.com/.well-known/
 
 ### probe-auth-metadata
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Servers that require auth should publish OAuth protected-resource metadata (RFC 9728).
 
@@ -965,7 +968,7 @@ GET /.well-known/oauth-protected-resource → 404
 
 ### probe-auth-origin
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** high · **Category:** security
 
 Local servers must reject requests with an unexpected Origin header (DNS rebinding).
 
@@ -987,7 +990,7 @@ Origin: https://evil.example → 403
 
 ### probe-auth-cors
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** high · **Category:** security
 
 CORS must not allow any website to send credentialed requests.
 
@@ -1009,7 +1012,7 @@ Allow-Origin limited to your own front-end, or no credentials
 
 ### probe-auth-token-in-url
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** high · **Category:** security
 
 Credentials must not be passed in the server URL.
 
@@ -1031,7 +1034,7 @@ Authorization: Bearer …
 
 ### probe-auth-https
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** high · **Category:** security
 
 Remote servers must use https.
 
@@ -1053,7 +1056,7 @@ https://mcp.example.com/mcp
 
 ### probe-auth-none
 
-**Default:** `info` · **Category:** security
+**Default:** `info` · **Risk:** low · **Category:** security
 
 The server accepts requests without any credentials.
 
@@ -1075,7 +1078,7 @@ Public read-only documentation search with no auth
 
 ### probe-incomplete
 
-**Default:** `warn` · **Category:** performance
+**Default:** `warn` · **Risk:** low · **Category:** performance
 
 Probe stopped before testing every tool (time budget or call limit reached).
 
@@ -1097,7 +1100,7 @@ All tools tested within budget
 
 ### probe-skipped
 
-**Default:** `info` · **Category:** security
+**Default:** `info` · **Risk:** low · **Category:** security
 
 Tools not called because they are not marked read-only.
 
@@ -1123,7 +1126,7 @@ Checked by `mcpcheck config` on MCP client configuration files.
 
 ### config-docker-hardening
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 Docker-based servers must not run privileged, share the host network or mount the host's root, home or Docker socket.
 
@@ -1145,7 +1148,7 @@ Docker-based servers must not run privileged, share the host network or mount th
 
 ### config-https-only
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** high · **Category:** security
 
 Remote MCP servers must use https.
 
@@ -1167,7 +1170,7 @@ Remote MCP servers must use https.
 
 ### config-no-blanket-auto-approve
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Don't auto-approve every tool of a server, or destructive tools.
 
@@ -1189,7 +1192,7 @@ Don't auto-approve every tool of a server, or destructive tools.
 
 ### config-no-broad-filesystem
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Don't give a server your whole disk or home folder.
 
@@ -1211,7 +1214,7 @@ Don't give a server your whole disk or home folder.
 
 ### config-no-plaintext-secrets
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 MCP configs must not contain API keys, tokens or passwords in plain text.
 
@@ -1233,7 +1236,7 @@ MCP configs must not contain API keys, tokens or passwords in plain text.
 
 ### config-no-remote-script
 
-**Default:** `error` · **Category:** security
+**Default:** `error` · **Risk:** critical · **Category:** security
 
 Server commands must not download and execute a script (curl … | sh).
 
@@ -1255,7 +1258,7 @@ Server commands must not download and execute a script (curl … | sh).
 
 ### config-no-shell-wrapper
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Avoid starting servers through a shell (sh -c, cmd /c, powershell -Command).
 
@@ -1277,7 +1280,7 @@ Avoid starting servers through a shell (sh -c, cmd /c, powershell -Command).
 
 ### config-pin-packages
 
-**Default:** `warn` · **Category:** security
+**Default:** `warn` · **Risk:** medium · **Category:** security
 
 Servers launched with npx, uvx, pnpm dlx or docker should pin an exact version.
 

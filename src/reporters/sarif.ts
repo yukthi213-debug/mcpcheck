@@ -7,14 +7,13 @@ import { configRules } from "../config-rules/index.js";
 import { probeChecks } from "../probe/checks.js";
 import { rules } from "../rules/index.js";
 import type { CheckMeta, Finding, LintResult } from "../types.js";
+import { levelOf, SECURITY_SCORE } from "../severity.js";
 
 const VERSION = "0.3.3";
 const INFO_URI = "https://github.com/yukthi213-debug/mcpcheck";
 const allMeta = (): Map<string, CheckMeta> => new Map<string, CheckMeta>([...rules, ...probeChecks, ...configRules].map((r) => [r.id, r]));
 
 const LEVEL = { error: "error", warn: "warning", info: "note" } as const;
-// GitHub ranks security alerts by this 0-10 score (critical >= 9, high >= 7, medium >= 4).
-const SECURITY_SEVERITY = { error: "8.0", warn: "5.0", info: "2.0" } as const;
 
 function docsAnchor(id: string) {
   return `${INFO_URI}/blob/main/docs/rules.md#${id}`;
@@ -46,7 +45,9 @@ export function toSarif(results: LintResult[], opts: SarifOptions): string {
       defaultConfiguration: { level: m && m.defaultSeverity !== "off" ? LEVEL[m.defaultSeverity] : "warning" },
       properties: {
         tags: ["mcp", m?.category ?? "quality", ...(security ? ["security"] : [])],
-        ...(security ? { "security-severity": SECURITY_SEVERITY[m!.defaultSeverity === "off" ? "warn" : m!.defaultSeverity] } : {}),
+        // GitHub ranks security alerts by this score (critical >= 9, high >= 7, medium >= 4).
+        ...(security ? { "security-severity": SECURITY_SCORE[levelOf(id)] } : {}),
+        "mcpcheck-level": levelOf(id),
       },
     };
   });
@@ -69,7 +70,7 @@ export function toSarif(results: LintResult[], opts: SarifOptions): string {
         },
       ],
       partialFingerprints: { "mcpcheck/v1": fingerprint },
-      properties: { severity: f.severity, ...(f.path ? { path: f.path } : {}) },
+      properties: { severity: f.severity, "mcpcheck-level": levelOf(f.ruleId, f.severity), ...(f.path ? { path: f.path } : {}) },
     };
   });
 

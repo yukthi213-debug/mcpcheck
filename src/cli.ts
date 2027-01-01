@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { isLevel, reachesLevel, type Level } from "./severity.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -43,6 +44,8 @@ Options
                             \${VAR} is read from the environment)
   -r, --rule <id=severity>  Override a rule: off | info | warn | error (repeatable)
       --max-warnings <n>    Fail if there are more than n warnings
+      --fail-level <level>  Fail only on findings at this risk level or worse:
+                            critical | high | medium | low (replaces the error rule)
       --timeout <seconds>   Connection timeout (default 30)
 
   probe
@@ -116,6 +119,7 @@ async function main(argv: string[]): Promise<number> {
       header: { type: "string", short: "H", multiple: true },
       rule: { type: "string", short: "r", multiple: true },
       "max-warnings": { type: "string" },
+      "fail-level": { type: "string" },
       "fail-on": { type: "string", default: "breaking" },
       timeout: { type: "string", default: "30" },
       probe: { type: "boolean" },
@@ -160,7 +164,10 @@ async function main(argv: string[]): Promise<number> {
   const timeoutMs = seconds(values.timeout, "timeout");
   const callTimeoutMs = seconds(values["call-timeout"], "call-timeout");
   const maxWarnings = values["max-warnings"] !== undefined ? Number(values["max-warnings"]) : Infinity;
-  const exitFor = (r: LintResult) => (r.errorCount > 0 || r.warningCount > maxWarnings ? 1 : 0);
+  const failLevel = values["fail-level"];
+  if (failLevel !== undefined && !isLevel(failLevel)) throw new UsageError("--fail-level must be critical, high, medium or low");
+  const exitFor = (r: LintResult) =>
+    failLevel !== undefined ? (reachesLevel(r.findings, failLevel as Level) ? 1 : 0) : r.errorCount > 0 || r.warningCount > maxWarnings ? 1 : 0;
 
   const commands = ["lint", "diff", "snapshot", "rules", "probe", "config"];
   const command = commands.includes(positionals[0]) ? positionals.shift()! : "lint";

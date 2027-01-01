@@ -75,3 +75,16 @@ describe("mcpcheck CLI", { timeout: 30_000 }, () => {
     expect((await cli("--help")).stdout).toContain("Usage");
   });
 });
+
+describe("--fail-level", { timeout: 30_000 }, () => {
+  it("fails on a critical finding and passes when only lower levels remain", async () => {
+    expect((await cli("--fail-level", "critical", "--", "node", "examples/demo-server.mjs")).code).toBe(1);
+    // With the critical rules off, the demo server still has errors but none critical.
+    expect((await cli("--fail-level", "critical", "--rule", "no-secrets=off", "--rule", "no-prompt-injection=off", "--", "node", "examples/demo-server.mjs")).code).toBe(0);
+  });
+  it("rejects an unknown level", async () => {
+    const r = await cli("--fail-level", "severe", "examples/notes-v1.json");
+    expect(r.code).toBe(2);
+    expect(r.stderr).toMatch(/--fail-level must be/);
+  });
+});

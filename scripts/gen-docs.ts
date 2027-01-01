@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { configRules } from "../src/config-rules/index.js";
 import { probeChecks } from "../src/probe/checks.js";
 import { rules } from "../src/rules/index.js";
+import { levelOf } from "../src/severity.js";
 import type { Category, CheckMeta } from "../src/types.js";
 
 const CATEGORY_ORDER: Category[] = ["correctness", "compatibility", "security", "quality", "performance"];
@@ -24,9 +25,12 @@ const doc = [
   '{ "rules": { "tool-description-length": ["warn", { "min": 40 }], "read-only-tool-annotated": "off" } }',
   "```",
   "",
+  "**Risk** is how dangerous a problem is if it's real: critical, high, medium or low. It stays the same when you change a rule's",
+  "severity, which only decides whether the rule fails the run. Use `--fail-level high` to fail only on high or critical findings.",
+  "",
 ];
 const entry = (r: CheckMeta, source: string, tests?: string) => {
-  doc.push(`### ${r.id}`, "", `**Default:** \`${sev(String(r.defaultSeverity))}\` · **Category:** ${r.category}`, "", r.description, "", `**Why:** ${r.rationale}`, "");
+  doc.push(`### ${r.id}`, "", `**Default:** \`${sev(String(r.defaultSeverity))}\` · **Risk:** ${levelOf(r.id)} · **Category:** ${r.category}`, "", r.description, "", `**Why:** ${r.rationale}`, "");
   if (r.defaultOptions && Object.keys(r.defaultOptions).length) {
     doc.push("**Options (defaults):**", "", "```json", JSON.stringify(r.defaultOptions, null, 2), "```", "");
   }
@@ -43,8 +47,8 @@ doc.push("## Config rules", "", "Checked by `mcpcheck config` on MCP client conf
 for (const r of [...configRules].sort((a, b) => a.id.localeCompare(b.id))) entry(r, `../src/config-rules/${r.id}.ts`, `../tests/config-rules/${r.id}.test.ts`);
 writeFileSync("docs/rules.md", `${doc.join("\n").trimEnd()}\n`);
 
-const row = (r: CheckMeta) => `| [\`${r.id}\`](docs/rules.md#${r.id}) | ${r.category} | ${sev(String(r.defaultSeverity))} | ${r.description.replace(/\|/g, "\\|")} |`;
-const head = ["| Rule | Category | Default | What it checks |", "|---|---|---|---|"];
+const row = (r: CheckMeta) => `| [\`${r.id}\`](docs/rules.md#${r.id}) | ${r.category} | ${levelOf(r.id)} | ${sev(String(r.defaultSeverity))} | ${r.description.replace(/\|/g, "\\|")} |`;
+const head = ["| Rule | Category | Risk | Default | What it checks |", "|---|---|---|---|---|"];
 const table = [
   `**Lint rules** (${rules.length}): tool definitions`,
   "",

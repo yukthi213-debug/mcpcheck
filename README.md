@@ -215,72 +215,72 @@ One config file controls every lint rule, runtime check and config rule.
 <!-- rules:start -->
 **Lint rules** (24): tool definitions
 
-| Rule | Category | Default | What it checks |
-|---|---|---|---|
-| [`annotation-conflict`](docs/rules.md#annotation-conflict) | correctness | error | A tool cannot be both readOnlyHint and destructiveHint. |
-| [`input-schema-object`](docs/rules.md#input-schema-object) | correctness | error | inputSchema must exist and be a JSON Schema with type "object". |
-| [`required-properties-exist`](docs/rules.md#required-properties-exist) | correctness | error | Every name in a `required` list must be a defined property. |
-| [`tool-name-unique`](docs/rules.md#tool-name-unique) | correctness | error | Every tool name must be unique. |
-| [`array-items-defined`](docs/rules.md#array-items-defined) | compatibility | warn | Array parameters should define "items". |
-| [`no-root-combinators`](docs/rules.md#no-root-combinators) | compatibility | error | inputSchema must not use anyOf, oneOf or allOf at the top level. |
-| [`property-type-required`](docs/rules.md#property-type-required) | compatibility | warn | Every parameter should declare a type (or enum, const, $ref or a combinator). |
-| [`tool-name-format`](docs/rules.md#tool-name-format) | compatibility | error | Tool names should match ^[a-zA-Z0-9_-]{1,64}$. |
-| [`code-execution-tool`](docs/rules.md#code-execution-tool) | security | warn | Tools that run shell commands, code or raw SQL must not claim to be read-only, and should be marked destructive. |
-| [`destructive-tool-annotated`](docs/rules.md#destructive-tool-annotated) | security | warn | Tools whose names say they delete or overwrite data should set destructiveHint: true. |
-| [`no-hidden-characters`](docs/rules.md#no-hidden-characters) | security | error | Tool metadata must not contain invisible Unicode (zero-width, bidi controls, tag characters). |
-| [`no-prompt-injection`](docs/rules.md#no-prompt-injection) | security | error | Tool metadata must not contain instructions aimed at hijacking the model (tool poisoning). |
-| [`no-secrets`](docs/rules.md#no-secrets) | security | error | Tool metadata must not contain API keys, tokens, private keys or passwords. |
-| [`open-world-tool-annotated`](docs/rules.md#open-world-tool-annotated) | security | info | Tools that reach the internet or send messages should set openWorldHint: true. |
-| [`read-only-tool-annotated`](docs/rules.md#read-only-tool-annotated) | security | info | Tools that only read data should set readOnlyHint: true. |
-| [`string-length-bounded`](docs/rules.md#string-length-bounded) | security | off (opt-in) | String parameters should limit their size with maxLength, enum, pattern or format. (Opt-in.) |
-| [`unrestricted-path-or-url-param`](docs/rules.md#unrestricted-path-or-url-param) | security | info | File-path and URL parameters should be constrained (pattern, enum or format) and validated on the server. |
-| [`confusable-tool-names`](docs/rules.md#confusable-tool-names) | quality | warn | Tool names should not be nearly identical to each other. |
-| [`description-not-just-name`](docs/rules.md#description-not-just-name) | quality | warn | A description should add information beyond the tool's name. |
-| [`param-description-required`](docs/rules.md#param-description-required) | quality | warn | Parameters should have descriptions. |
-| [`tool-description-length`](docs/rules.md#tool-description-length) | quality | warn | Tool descriptions should be long enough to be useful, and not so long they flood the context. |
-| [`tool-description-required`](docs/rules.md#tool-description-required) | quality | error | Every tool needs a description. |
-| [`context-budget`](docs/rules.md#context-budget) | performance | warn | Tool definitions should fit in a reasonable token budget, both in total and per tool. |
-| [`max-tools`](docs/rules.md#max-tools) | performance | warn | Servers with very many tools make tool selection worse. |
+| Rule | Category | Risk | Default | What it checks |
+|---|---|---|---|---|
+| [`annotation-conflict`](docs/rules.md#annotation-conflict) | correctness | medium | error | A tool cannot be both readOnlyHint and destructiveHint. |
+| [`input-schema-object`](docs/rules.md#input-schema-object) | correctness | medium | error | inputSchema must exist and be a JSON Schema with type "object". |
+| [`required-properties-exist`](docs/rules.md#required-properties-exist) | correctness | medium | error | Every name in a `required` list must be a defined property. |
+| [`tool-name-unique`](docs/rules.md#tool-name-unique) | correctness | medium | error | Every tool name must be unique. |
+| [`array-items-defined`](docs/rules.md#array-items-defined) | compatibility | low | warn | Array parameters should define "items". |
+| [`no-root-combinators`](docs/rules.md#no-root-combinators) | compatibility | medium | error | inputSchema must not use anyOf, oneOf or allOf at the top level. |
+| [`property-type-required`](docs/rules.md#property-type-required) | compatibility | low | warn | Every parameter should declare a type (or enum, const, $ref or a combinator). |
+| [`tool-name-format`](docs/rules.md#tool-name-format) | compatibility | medium | error | Tool names should match ^[a-zA-Z0-9_-]{1,64}$. |
+| [`code-execution-tool`](docs/rules.md#code-execution-tool) | security | high | warn | Tools that run shell commands, code or raw SQL must not claim to be read-only, and should be marked destructive. |
+| [`destructive-tool-annotated`](docs/rules.md#destructive-tool-annotated) | security | medium | warn | Tools whose names say they delete or overwrite data should set destructiveHint: true. |
+| [`no-hidden-characters`](docs/rules.md#no-hidden-characters) | security | high | error | Tool metadata must not contain invisible Unicode (zero-width, bidi controls, tag characters). |
+| [`no-prompt-injection`](docs/rules.md#no-prompt-injection) | security | critical | error | Tool metadata must not contain instructions aimed at hijacking the model (tool poisoning). |
+| [`no-secrets`](docs/rules.md#no-secrets) | security | critical | error | Tool metadata must not contain API keys, tokens, private keys or passwords. |
+| [`open-world-tool-annotated`](docs/rules.md#open-world-tool-annotated) | security | low | info | Tools that reach the internet or send messages should set openWorldHint: true. |
+| [`read-only-tool-annotated`](docs/rules.md#read-only-tool-annotated) | security | low | info | Tools that only read data should set readOnlyHint: true. |
+| [`string-length-bounded`](docs/rules.md#string-length-bounded) | security | medium | off (opt-in) | String parameters should limit their size with maxLength, enum, pattern or format. (Opt-in.) |
+| [`unrestricted-path-or-url-param`](docs/rules.md#unrestricted-path-or-url-param) | security | low | info | File-path and URL parameters should be constrained (pattern, enum or format) and validated on the server. |
+| [`confusable-tool-names`](docs/rules.md#confusable-tool-names) | quality | low | warn | Tool names should not be nearly identical to each other. |
+| [`description-not-just-name`](docs/rules.md#description-not-just-name) | quality | low | warn | A description should add information beyond the tool's name. |
+| [`param-description-required`](docs/rules.md#param-description-required) | quality | low | warn | Parameters should have descriptions. |
+| [`tool-description-length`](docs/rules.md#tool-description-length) | quality | low | warn | Tool descriptions should be long enough to be useful, and not so long they flood the context. |
+| [`tool-description-required`](docs/rules.md#tool-description-required) | quality | medium | error | Every tool needs a description. |
+| [`context-budget`](docs/rules.md#context-budget) | performance | low | warn | Tool definitions should fit in a reasonable token budget, both in total and per tool. |
+| [`max-tools`](docs/rules.md#max-tools) | performance | low | warn | Servers with very many tools make tool selection worse. |
 
 **Runtime checks** (22): `mcpcheck probe`
 
-| Rule | Category | Default | What it checks |
-|---|---|---|---|
-| [`probe-crash`](docs/rules.md#probe-crash) | correctness | error | A tool must not crash (internal error) when called with input that matches its schema. |
-| [`probe-timeout`](docs/rules.md#probe-timeout) | performance | error | A tool must answer within the call timeout. |
-| [`probe-slow`](docs/rules.md#probe-slow) | performance | warn | Tools should respond quickly to simple valid input. |
-| [`probe-valid-input-rejected`](docs/rules.md#probe-valid-input-rejected) | correctness | warn | Input that matches the schema should not be rejected. |
-| [`probe-invalid-input-accepted`](docs/rules.md#probe-invalid-input-accepted) | security | warn | Tools should reject input that breaks their schema. |
-| [`probe-error-leaks-internals`](docs/rules.md#probe-error-leaks-internals) | security | warn | Error messages must not expose stack traces, file paths or database errors. |
-| [`probe-output-schema-mismatch`](docs/rules.md#probe-output-schema-mismatch) | correctness | error | When a tool declares an outputSchema, its structuredContent must match it. |
-| [`probe-output-secrets`](docs/rules.md#probe-output-secrets) | security | error | Tool results must not contain credentials. |
-| [`probe-output-injection`](docs/rules.md#probe-output-injection) | security | warn | Tool results that contain instructions aimed at the model (indirect prompt injection). |
-| [`probe-output-hidden-characters`](docs/rules.md#probe-output-hidden-characters) | security | warn | Tool results should not contain invisible Unicode characters. |
-| [`probe-large-output`](docs/rules.md#probe-large-output) | performance | warn | Tool results should be a reasonable size. |
-| [`probe-auth-required`](docs/rules.md#probe-auth-required) | security | error | A server you reach with credentials must reject requests that have none. |
-| [`probe-auth-invalid-token`](docs/rules.md#probe-auth-invalid-token) | security | error | The server must reject made-up tokens. |
-| [`probe-auth-www-authenticate`](docs/rules.md#probe-auth-www-authenticate) | security | warn | 401 responses should include a WWW-Authenticate: Bearer header pointing to the resource metadata. |
-| [`probe-auth-metadata`](docs/rules.md#probe-auth-metadata) | security | warn | Servers that require auth should publish OAuth protected-resource metadata (RFC 9728). |
-| [`probe-auth-origin`](docs/rules.md#probe-auth-origin) | security | warn | Local servers must reject requests with an unexpected Origin header (DNS rebinding). |
-| [`probe-auth-cors`](docs/rules.md#probe-auth-cors) | security | warn | CORS must not allow any website to send credentialed requests. |
-| [`probe-auth-token-in-url`](docs/rules.md#probe-auth-token-in-url) | security | error | Credentials must not be passed in the server URL. |
-| [`probe-auth-https`](docs/rules.md#probe-auth-https) | security | error | Remote servers must use https. |
-| [`probe-auth-none`](docs/rules.md#probe-auth-none) | security | info | The server accepts requests without any credentials. |
-| [`probe-incomplete`](docs/rules.md#probe-incomplete) | performance | warn | Probe stopped before testing every tool (time budget or call limit reached). |
-| [`probe-skipped`](docs/rules.md#probe-skipped) | security | info | Tools not called because they are not marked read-only. |
+| Rule | Category | Risk | Default | What it checks |
+|---|---|---|---|---|
+| [`probe-crash`](docs/rules.md#probe-crash) | correctness | medium | error | A tool must not crash (internal error) when called with input that matches its schema. |
+| [`probe-timeout`](docs/rules.md#probe-timeout) | performance | medium | error | A tool must answer within the call timeout. |
+| [`probe-slow`](docs/rules.md#probe-slow) | performance | low | warn | Tools should respond quickly to simple valid input. |
+| [`probe-valid-input-rejected`](docs/rules.md#probe-valid-input-rejected) | correctness | low | warn | Input that matches the schema should not be rejected. |
+| [`probe-invalid-input-accepted`](docs/rules.md#probe-invalid-input-accepted) | security | medium | warn | Tools should reject input that breaks their schema. |
+| [`probe-error-leaks-internals`](docs/rules.md#probe-error-leaks-internals) | security | medium | warn | Error messages must not expose stack traces, file paths or database errors. |
+| [`probe-output-schema-mismatch`](docs/rules.md#probe-output-schema-mismatch) | correctness | medium | error | When a tool declares an outputSchema, its structuredContent must match it. |
+| [`probe-output-secrets`](docs/rules.md#probe-output-secrets) | security | critical | error | Tool results must not contain credentials. |
+| [`probe-output-injection`](docs/rules.md#probe-output-injection) | security | high | warn | Tool results that contain instructions aimed at the model (indirect prompt injection). |
+| [`probe-output-hidden-characters`](docs/rules.md#probe-output-hidden-characters) | security | medium | warn | Tool results should not contain invisible Unicode characters. |
+| [`probe-large-output`](docs/rules.md#probe-large-output) | performance | low | warn | Tool results should be a reasonable size. |
+| [`probe-auth-required`](docs/rules.md#probe-auth-required) | security | critical | error | A server you reach with credentials must reject requests that have none. |
+| [`probe-auth-invalid-token`](docs/rules.md#probe-auth-invalid-token) | security | critical | error | The server must reject made-up tokens. |
+| [`probe-auth-www-authenticate`](docs/rules.md#probe-auth-www-authenticate) | security | medium | warn | 401 responses should include a WWW-Authenticate: Bearer header pointing to the resource metadata. |
+| [`probe-auth-metadata`](docs/rules.md#probe-auth-metadata) | security | medium | warn | Servers that require auth should publish OAuth protected-resource metadata (RFC 9728). |
+| [`probe-auth-origin`](docs/rules.md#probe-auth-origin) | security | high | warn | Local servers must reject requests with an unexpected Origin header (DNS rebinding). |
+| [`probe-auth-cors`](docs/rules.md#probe-auth-cors) | security | high | warn | CORS must not allow any website to send credentialed requests. |
+| [`probe-auth-token-in-url`](docs/rules.md#probe-auth-token-in-url) | security | high | error | Credentials must not be passed in the server URL. |
+| [`probe-auth-https`](docs/rules.md#probe-auth-https) | security | high | error | Remote servers must use https. |
+| [`probe-auth-none`](docs/rules.md#probe-auth-none) | security | low | info | The server accepts requests without any credentials. |
+| [`probe-incomplete`](docs/rules.md#probe-incomplete) | performance | low | warn | Probe stopped before testing every tool (time budget or call limit reached). |
+| [`probe-skipped`](docs/rules.md#probe-skipped) | security | low | info | Tools not called because they are not marked read-only. |
 
 **Config rules** (8): `mcpcheck config`
 
-| Rule | Category | Default | What it checks |
-|---|---|---|---|
-| [`config-docker-hardening`](docs/rules.md#config-docker-hardening) | security | error | Docker-based servers must not run privileged, share the host network or mount the host's root, home or Docker socket. |
-| [`config-https-only`](docs/rules.md#config-https-only) | security | error | Remote MCP servers must use https. |
-| [`config-no-blanket-auto-approve`](docs/rules.md#config-no-blanket-auto-approve) | security | warn | Don't auto-approve every tool of a server, or destructive tools. |
-| [`config-no-broad-filesystem`](docs/rules.md#config-no-broad-filesystem) | security | warn | Don't give a server your whole disk or home folder. |
-| [`config-no-plaintext-secrets`](docs/rules.md#config-no-plaintext-secrets) | security | error | MCP configs must not contain API keys, tokens or passwords in plain text. |
-| [`config-no-remote-script`](docs/rules.md#config-no-remote-script) | security | error | Server commands must not download and execute a script (curl … \| sh). |
-| [`config-no-shell-wrapper`](docs/rules.md#config-no-shell-wrapper) | security | warn | Avoid starting servers through a shell (sh -c, cmd /c, powershell -Command). |
-| [`config-pin-packages`](docs/rules.md#config-pin-packages) | security | warn | Servers launched with npx, uvx, pnpm dlx or docker should pin an exact version. |
+| Rule | Category | Risk | Default | What it checks |
+|---|---|---|---|---|
+| [`config-docker-hardening`](docs/rules.md#config-docker-hardening) | security | critical | error | Docker-based servers must not run privileged, share the host network or mount the host's root, home or Docker socket. |
+| [`config-https-only`](docs/rules.md#config-https-only) | security | high | error | Remote MCP servers must use https. |
+| [`config-no-blanket-auto-approve`](docs/rules.md#config-no-blanket-auto-approve) | security | medium | warn | Don't auto-approve every tool of a server, or destructive tools. |
+| [`config-no-broad-filesystem`](docs/rules.md#config-no-broad-filesystem) | security | medium | warn | Don't give a server your whole disk or home folder. |
+| [`config-no-plaintext-secrets`](docs/rules.md#config-no-plaintext-secrets) | security | critical | error | MCP configs must not contain API keys, tokens or passwords in plain text. |
+| [`config-no-remote-script`](docs/rules.md#config-no-remote-script) | security | critical | error | Server commands must not download and execute a script (curl … \| sh). |
+| [`config-no-shell-wrapper`](docs/rules.md#config-no-shell-wrapper) | security | medium | warn | Avoid starting servers through a shell (sh -c, cmd /c, powershell -Command). |
+| [`config-pin-packages`](docs/rules.md#config-pin-packages) | security | medium | warn | Servers launched with npx, uvx, pnpm dlx or docker should pin an exact version. |
 <!-- rules:end -->
 
 Full details, rationale and examples: **[docs/rules.md](docs/rules.md)**.

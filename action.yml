@@ -35,6 +35,9 @@ inputs:
   max-warnings:
     description: "Fail if there are more than this many warnings."
     required: false
+  fail-level:
+    description: "Fail only on findings at this risk level or worse: critical, high, medium or low. Default: fail on any error."
+    required: false
   sarif-file:
     description: "Also write a SARIF report to this path (upload it with github/codeql-action/upload-sarif)."
     required: false
@@ -75,6 +78,7 @@ runs:
         INPUT_FILES: ${{ inputs.files }}
         INPUT_CONFIG: ${{ inputs.config }}
         INPUT_MAX_WARNINGS: ${{ inputs.max-warnings }}
+        INPUT_FAIL_LEVEL: ${{ inputs.fail-level }}
         INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
         INPUT_VERSION: ${{ inputs.version }}
         ACTION_PATH: ${{ github.action_path }}
@@ -83,6 +87,7 @@ runs:
         args=()
         [ -n "$INPUT_CONFIG" ] && args+=(--config "$INPUT_CONFIG")
         [ -n "$INPUT_MAX_WARNINGS" ] && args+=(--max-warnings "$INPUT_MAX_WARNINGS")
+        [ -n "$INPUT_FAIL_LEVEL" ] && args+=(--fail-level "$INPUT_FAIL_LEVEL")
         summary="$(mktemp)"
         args+=(--also "markdown=$summary")
         if [ -n "$INPUT_SARIF_FILE" ]; then
