@@ -49,9 +49,9 @@ jobs:
       - name: No breaking tool changes
         if: github.event_name == 'pull_request'
         run: |
-          npx mcpcheck snapshot -o new-tools.json -- node dist/server.js
-          npx mcpcheck diff mcp-tools.json new-tools.json --format markdown >> "$GITHUB_STEP_SUMMARY"
-          npx mcpcheck diff mcp-tools.json new-tools.json --format github
+          npx @yukthi_213/mcpcheck snapshot -o new-tools.json -- node dist/server.js
+          npx @yukthi_213/mcpcheck diff mcp-tools.json new-tools.json --format markdown >> "$GITHUB_STEP_SUMMARY"
+          npx @yukthi_213/mcpcheck diff mcp-tools.json new-tools.json --format github
 
       - name: Upload to code scanning
         if: always()
@@ -60,7 +60,7 @@ jobs:
           sarif_file: .
 ```
 
-Commit `mcp-tools.json` once (`npx mcpcheck snapshot -o mcp-tools.json -- node dist/server.js`) and update it in the PR whenever a change is intentional.
+Commit `mcp-tools.json` once (`npx @yukthi_213/mcpcheck snapshot -o mcp-tools.json -- node dist/server.js`) and update it in the PR whenever a change is intentional.
 
 ### Which mcpcheck version the Action runs
 
@@ -86,8 +86,8 @@ By default the Action builds and runs the mcpcheck source of the ref you pinned 
 Any CI that runs Node 22+ works:
 
 ```bash
-npx mcpcheck --probe -f sarif -o mcpcheck.sarif --also markdown=mcpcheck.md -- node dist/server.js
-npx mcpcheck config -f sarif -o mcpcheck-config.sarif
+npx @yukthi_213/mcpcheck --probe -f sarif -o mcpcheck.sarif --also markdown=mcpcheck.md -- node dist/server.js
+npx @yukthi_213/mcpcheck config -f sarif -o mcpcheck-config.sarif
 ```
 
 GitLab, Azure DevOps, SonarQube and DefectDojo all import SARIF. Exit codes: `0` ok, `1` problems found, `2` mcpcheck could not run.

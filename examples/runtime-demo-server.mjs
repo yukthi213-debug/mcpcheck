@@ -1,5 +1,5 @@
 // A stdio MCP server whose tools *behave* badly at runtime, for trying `mcpcheck probe`:
-//   npx mcpcheck probe -- node examples/runtime-demo-server.mjs
+//   npx @yukthi_213/mcpcheck probe -- node examples/runtime-demo-server.mjs
 // The definitions look fine to the linter; only calling the tools reveals the problems.
 import { writeFileSync } from "node:fs";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";

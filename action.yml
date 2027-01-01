@@ -111,7 +111,7 @@ runs:
         fi
         # One run: annotations on stdout, Markdown summary and optional SARIF via --also.
         if [ -n "$INPUT_VERSION" ]; then
-          mcpcheck=(npx --yes "mcpcheck@${INPUT_VERSION}")
+          mcpcheck=(npx --yes "@yukthi_213/mcpcheck@${INPUT_VERSION}")
         else
           mcpcheck=(node "$ACTION_PATH/dist/cli.js")
         fi

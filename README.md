@@ -3,6 +3,7 @@
 **The security scanner and linter for MCP servers: check tool definitions, test how tools really behave, scan client configs, and block risky changes in CI.**
 
 [![CI](https://github.com/yukthi213-debug/mcpcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/yukthi213-debug/mcpcheck/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@yukthi_213/mcpcheck)](https://www.npmjs.com/package/@yukthi_213/mcpcheck)
 [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-mcpcheck-2ea44f?logo=github)](https://github.com/marketplace/actions/mcpcheck-mcp-security-scanner)
 [![Release](https://img.shields.io/github/v/release/yukthi213-debug/mcpcheck)](https://github.com/yukthi213-debug/mcpcheck/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -20,7 +21,7 @@ An [MCP](https://modelcontextprotocol.io) server gives AI agents real powers: re
 Reports come out as text, JSON, Markdown, GitHub annotations or **SARIF** (GitHub's Security tab).
 
 ```console
-$ npx mcpcheck -- node examples/demo-server.mjs
+$ npx @yukthi_213/mcpcheck -- node examples/demo-server.mjs
 node examples/demo-server.mjs (demo-notes 0.0.1)  6 tools
 
   format_text
@@ -52,16 +53,18 @@ The **[playground](playground/)** runs the real rule engine in a web page: edit 
 
 ## Quick start
 
+Run it with `npx` (nothing to install), or install it once with `npm install -g @yukthi_213/mcpcheck` and use the `mcpcheck` command. Requires Node.js 22 or newer.
+
 ```bash
 # A local stdio server (put mcpcheck options before the --)
-npx mcpcheck -- node dist/server.js
-npx mcpcheck -- npx -y @modelcontextprotocol/server-everything
+npx @yukthi_213/mcpcheck -- node dist/server.js
+npx @yukthi_213/mcpcheck -- npx -y @modelcontextprotocol/server-everything
 
 # A remote server; ${VAR} in headers is read from the environment
-npx mcpcheck https://mcp.example.com/mcp -H "Authorization: Bearer ${MCP_TOKEN}"
+npx @yukthi_213/mcpcheck https://mcp.example.com/mcp -H "Authorization: Bearer ${MCP_TOKEN}"
 
 # A JSON file (an mcpcheck snapshot, a tools/list result, or an array of tools)
-npx mcpcheck tools.json
+npx @yukthi_213/mcpcheck tools.json
 ```
 
 Exit code `0` means no errors, `1` means problems found, `2` means mcpcheck couldn't run.
@@ -71,7 +74,7 @@ Exit code `0` means no errors, `1` means problems found, `2` means mcpcheck coul
 Definitions can look perfect while the code behind them crashes, skips validation or leaks secrets. `probe` connects to a live server, generates inputs from each tool's schema (valid ones, and invalid ones a correct server must reject), calls the tools and checks the results.
 
 ```console
-$ npx mcpcheck probe -- node examples/runtime-demo-server.mjs
+$ npx @yukthi_213/mcpcheck probe -- node examples/runtime-demo-server.mjs
 
   fetch_page
     warning Result contains text aimed at the model (indirect prompt injection): tells the model to ignore earlier instructions ("ignore all previous instructions"); asks to send data elsewhere (…)  probe-output-injection
@@ -107,7 +110,7 @@ mcpcheck connects to servers you may not trust, so it protects your machine ([se
 The `mcp.json` files developers commit decide what runs on their machines and with which credentials. Run `mcpcheck config` in a repo and it finds `.mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.claude/settings.json` and others; `--global` also scans this computer's Claude Desktop, Cursor and VS Code configs.
 
 ```console
-$ npx mcpcheck config examples/configs/insecure.cursor-mcp.json
+$ npx @yukthi_213/mcpcheck config examples/configs/insecure.cursor-mcp.json
 
   examples/configs/insecure.cursor-mcp.json › github
     warning Runs "@modelcontextprotocol/server-github" with npx without an exact version. Pin it, e.g. @modelcontextprotocol/server-github@1.2.3.  config-pin-packages (line 5)
@@ -127,14 +130,14 @@ Every finding has a file and line, so in a pull request it appears on the offend
 Commit a snapshot of your tools, then compare against it in CI:
 
 ```bash
-npx mcpcheck snapshot -o mcp-tools.json -- node dist/server.js   # commit this file
+npx @yukthi_213/mcpcheck snapshot -o mcp-tools.json -- node dist/server.js   # commit this file
 # ...later, in a pull request:
-npx mcpcheck snapshot -o new-tools.json -- node dist/server.js
-npx mcpcheck diff mcp-tools.json new-tools.json
+npx @yukthi_213/mcpcheck snapshot -o new-tools.json -- node dist/server.js
+npx @yukthi_213/mcpcheck diff mcp-tools.json new-tools.json
 ```
 
 ```console
-$ npx mcpcheck diff examples/notes-v1.json examples/notes-v2.json
+$ npx @yukthi_213/mcpcheck diff examples/notes-v1.json examples/notes-v2.json
 examples/notes-v1.json → examples/notes-v2.json
 
   breaking create_note  Parameter "color" no longer accepts "green".  enum-value-removed
@@ -311,7 +314,7 @@ Think a rule would help everyone? [Contribute it](CONTRIBUTING.md): `npm run new
 ## Programmatic API
 
 ```ts
-import { loadSnapshot, openSession, lint, probe, scanConfig, diffSnapshots } from "mcpcheck";
+import { loadSnapshot, openSession, lint, probe, scanConfig, diffSnapshots } from "@yukthi_213/mcpcheck";
 
 const snapshot = await loadSnapshot({ kind: "stdio", command: "node", args: ["dist/server.js"] });
 const { findings, errorCount } = lint(snapshot, { rules: { "max-tools": ["warn", { max: 20 }] } });

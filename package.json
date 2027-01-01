@@ -1,5 +1,5 @@
 {
-  "name": "mcpcheck",
+  "name": "@yukthi_213/mcpcheck",
   "version": "0.3.2",
   "description": "Lint MCP servers and catch breaking tool changes: schema bugs, vague descriptions, unsafe tools, tool poisoning and leaked secrets.",
   "keywords": [

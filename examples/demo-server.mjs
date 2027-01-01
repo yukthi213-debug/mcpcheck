@@ -1,5 +1,5 @@
 // A small stdio MCP server with deliberate problems, for trying mcpcheck:
-//   npx mcpcheck -- node examples/demo-server.mjs
+//   npx @yukthi_213/mcpcheck -- node examples/demo-server.mjs
 // It uses the low-level Server API so it can return raw tool definitions (including bad ones).
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";

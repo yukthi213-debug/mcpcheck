@@ -37,9 +37,9 @@ jobs:
       - name: No breaking tool changes
         if: github.event_name == 'pull_request'
         run: |
-          npx mcpcheck snapshot -o new-tools.json -- node dist/server.js
-          npx mcpcheck diff mcp-tools.json new-tools.json --format markdown >> "$GITHUB_STEP_SUMMARY"
-          npx mcpcheck diff mcp-tools.json new-tools.json --format github
+          npx @yukthi_213/mcpcheck snapshot -o new-tools.json -- node dist/server.js
+          npx @yukthi_213/mcpcheck diff mcp-tools.json new-tools.json --format markdown >> "$GITHUB_STEP_SUMMARY"
+          npx @yukthi_213/mcpcheck diff mcp-tools.json new-tools.json --format github
 
       - name: Upload to code scanning
         if: always()
