@@ -7,6 +7,7 @@ import { configRules } from "../config-rules/index.js";
 import { probeChecks } from "../probe/checks.js";
 import { rules } from "../rules/index.js";
 import type { CheckMeta, Finding, LintResult } from "../types.js";
+import { fixFor } from "../remediation.js";
 import { levelOf, SECURITY_SCORE } from "../severity.js";
 
 export const VERSION = "0.4.0";
@@ -41,7 +42,14 @@ export function toSarif(results: LintResult[], opts: SarifOptions): string {
       shortDescription: { text: m?.description ?? id },
       fullDescription: { text: m?.rationale ?? m?.description ?? id },
       helpUri: docsAnchor(id),
-      help: { text: `${m?.rationale ?? ""}${m?.examples ? `\n\nBad: ${m.examples.bad}\nGood: ${m.examples.good}` : ""}`, markdown: m?.examples ? `${m.rationale}\n\n**Bad**\n\`\`\`\n${m.examples.bad}\n\`\`\`\n**Good**\n\`\`\`\n${m.examples.good}\n\`\`\`` : m?.rationale ?? "" },
+      help: (() => {
+        const fix = fixFor(id) ? `\n\nHow to fix: ${fixFor(id)}` : "";
+        const fixMd = fixFor(id) ? `\n\n**How to fix:** ${fixFor(id)}` : "";
+        return {
+          text: `${m?.rationale ?? ""}${fix}${m?.examples ? `\n\nBad: ${m.examples.bad}\nGood: ${m.examples.good}` : ""}`,
+          markdown: `${m?.rationale ?? ""}${fixMd}${m?.examples ? `\n\n**Bad**\n\`\`\`\n${m.examples.bad}\n\`\`\`\n**Good**\n\`\`\`\n${m.examples.good}\n\`\`\`` : ""}`,
+        };
+      })(),
       defaultConfiguration: { level: m && m.defaultSeverity !== "off" ? LEVEL[m.defaultSeverity] : "warning" },
       properties: {
         tags: ["mcp", m?.category ?? "quality", ...(security ? ["security"] : [])],

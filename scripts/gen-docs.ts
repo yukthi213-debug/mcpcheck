@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { configRules } from "../src/config-rules/index.js";
 import { probeChecks } from "../src/probe/checks.js";
 import { rules } from "../src/rules/index.js";
+import { fixFor } from "../src/remediation.js";
 import { levelOf } from "../src/severity.js";
 import type { Category, CheckMeta } from "../src/types.js";
 
@@ -30,7 +31,7 @@ const doc = [
   "",
 ];
 const entry = (r: CheckMeta, source: string, tests?: string) => {
-  doc.push(`### ${r.id}`, "", `**Default:** \`${sev(String(r.defaultSeverity))}\` · **Risk:** ${levelOf(r.id)} · **Category:** ${r.category}`, "", r.description, "", `**Why:** ${r.rationale}`, "");
+  doc.push(`### ${r.id}`, "", `**Default:** \`${sev(String(r.defaultSeverity))}\` · **Risk:** ${levelOf(r.id)} · **Category:** ${r.category}`, "", r.description, "", `**Why:** ${r.rationale}`, "", ...(fixFor(r.id) ? [`**How to fix:** ${fixFor(r.id)}`, ""] : []));
   if (r.defaultOptions && Object.keys(r.defaultOptions).length) {
     doc.push("**Options (defaults):**", "", "```json", JSON.stringify(r.defaultOptions, null, 2), "```", "");
   }

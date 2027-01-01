@@ -8,9 +8,9 @@ describe("no-secrets", () => {
   it.each([
     ["AWS", "key AKIAABCDEFGHIJKLMNOP here"],
     ["GitHub", `token ghp_${"a".repeat(36)}`],
-    ["OpenAI-style", `use sk-proj-${"x".repeat(30)}`],
+    ["OpenAI-style", `use sk-proj-${"aB3d".repeat(8)}`],
     ["Stripe", `sk_live_${"a".repeat(24)}`],
-    ["connection string", "postgres://admin:hunter22@db.example.com/app"],
+    ["connection string", "postgres://admin:hunter22@db.internal/app"],
     ["private key", "-----BEGIN RSA PRIVATE KEY-----"],
   ])("detects %s", (_label, text) => expect(run("no-secrets", withDesc(`Example: ${text}`))).toHaveLength(1));
   it("scans parameter defaults and examples, and redacts the match", () => {

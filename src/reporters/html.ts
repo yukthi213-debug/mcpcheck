@@ -3,6 +3,7 @@
  * to a ticket or open from an email. Everything taken from the scanned server (tool names, messages)
  * is escaped, because a hostile server controls that text.
  */
+import { fixFor } from "../remediation.js";
 import { countLevels, LEVELS, levelOf, rank, ruleMeta, type Level } from "../severity.js";
 import type { Finding, LintResult, Severity } from "../types.js";
 
@@ -46,6 +47,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;v
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 details{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:var(--bg)}summary{cursor:pointer;padding:10px 14px;font-weight:600}
 details>div{padding:0 14px 12px}.why{color:var(--muted);font-size:13px;margin:4px 0 0}
+.fix{border-left:3px solid var(--ok);padding:6px 10px;background:var(--card);border-radius:0 6px 6px 0;font-size:14px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:pre-wrap;margin:4px 0 8px}
+td.where{min-width:150px}td.where code{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 footer{margin-top:40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
 @media print{details{break-inside:avoid}summary{list-style:none}}
 `;
@@ -68,11 +72,11 @@ export function toHtml(r: LintResult, target: string, opts: HtmlOptions = {}): s
   const tiles = LEVELS.map((l) => `<div class="tile"><b class="${counts[l] ? "" : "muted"}">${counts[l]}</b><span class="badge ${l}">${l.toUpperCase()}</span></div>`).join("");
 
   const table = sorted.length
-    ? `<h2>All findings</h2><table><thead><tr><th>Risk</th><th>Where</th><th>Problem</th><th>Rule</th></tr></thead><tbody>${sorted
+    ? `<h2>All findings</h2><table><thead><tr><th>Risk</th><th>Tool / location</th><th>Problem and fix</th><th>Rule</th></tr></thead><tbody>${sorted
         .map((f) => {
           const l = levelOf(f.ruleId, f.severity);
           const rule = opts.docsUrl ? `<a href="${e(opts.docsUrl(f.ruleId))}"><code>${e(f.ruleId)}</code></a>` : `<code>${e(f.ruleId)}</code>`;
-          return `<tr><td><span class="badge ${l}">${l.toUpperCase()}</span></td><td><code>${e(where(f))}</code></td><td>${e(f.message)}${f.path ? `<div class="why"><code>${e(f.path)}</code></div>` : ""}</td><td>${rule}<div class="why">${SEV_LABEL[f.severity]}</div></td></tr>`;
+          return `<tr><td><span class="badge ${l}">${l.toUpperCase()}</span></td><td class="where"><code>${e(where(f))}</code></td><td>${e(f.message)}${f.path ? `<div class="why"><code>${e(f.path)}</code></div>` : ""}${fixFor(f.ruleId) ? `<div class="why"><b>Fix:</b> ${e(fixFor(f.ruleId))}</div>` : ""}</td><td>${rule}<div class="why">${SEV_LABEL[f.severity]}</div></td></tr>`;
         })
         .join("")}</tbody></table>`
     : "";
@@ -86,6 +90,8 @@ export function toHtml(r: LintResult, target: string, opts: HtmlOptions = {}): s
       const l = levelOf(id, fs[0].severity);
       return `<details${rank(l) <= 1 ? " open" : ""}><summary><span class="badge ${l}">${l.toUpperCase()}</span> <code>${e(id)}</code> · ${fs.length} finding${fs.length === 1 ? "" : "s"}</summary><div>${
         m ? `<p>${e(m.description)}</p><p class="why"><b>Why it matters:</b> ${e(m.rationale)}</p>` : ""
+      }${fixFor(id) ? `<p class="fix"><b>How to fix:</b> ${e(fixFor(id))}</p>` : ""}${
+        m?.examples?.good ? `<p class="why"><b>Example of the fix:</b></p><pre><code>${e(m.examples.good)}</code></pre>` : ""
       }<ul>${fs.map((f) => `<li><code>${e(where(f))}</code>: ${e(f.message)}</li>`).join("")}</ul></div></details>`;
     })
     .join("");

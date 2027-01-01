@@ -54,7 +54,8 @@
     "demo": "node playground/build-demo.mjs",
     "accuracy": "tsx scripts/accuracy.ts",
     "coverage": "vitest run --coverage",
-    "benchmark": "tsx scripts/benchmark.ts"
+    "benchmark": "tsx scripts/benchmark.ts",
+    "verify:secrets": "tsx scripts/verify-secrets.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"

@@ -30,13 +30,14 @@ True positives 12 · false negatives 5 · false positives 0 · true negatives 17
 
 ## Secrets
 
-True positives 17 · false negatives 0 · false positives 0 · true negatives 16
+True positives 15 · false negatives 0 · false positives 0 · true negatives 18
 
 
 ## Method and honest caveats
 
 - **Baseline before tuning (v0.2.0 rules):** prompt injection 79.2% precision, 67.9% recall, 10.0% false-positive rate; secrets 100% precision, 82.4% recall.
 - The rules were then tuned against `injection.json` and `secrets.json`, so those rows are **optimistic**.
+- **Label change (0.4.1):** `s-aws` and `s-aws-sts` are AWS's own published sample keys (they contain `EXAMPLE`). They were labelled secrets; they are documentation placeholders, so they are now labelled benign, and the rule deliberately ignores them. This moved two cases from the secret side to the harmless side; it is disclosed here because relabelling changes the score. Secret detection is now mainly measured by the stress test (`npm run verify:secrets`), which uses random keys in 39 formats.
 - `injection-holdout.json` was written *after* tuning and is never tuned against. **Its recall is the best estimate of real-world detection.** Add new held-out cases rather than editing old ones.
 - These rules are pattern matchers. They reliably catch common tool-poisoning phrasing and miss paraphrased, encoded (base64) and non-English attacks. A clean result is not proof that a server is safe.
 - Zero false positives on the harmless corpora is enforced in CI (`tests/accuracy.test.ts`), and so is every individual case's result, so any change in detection is a reviewed, deliberate change.
