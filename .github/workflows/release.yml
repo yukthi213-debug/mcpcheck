@@ -1,14 +1,28 @@
 name: Release
 
-# Push a tag like v0.3.0 to create a GitHub release, and publish to npm (with provenance)
-# once an NPM_TOKEN repository secret exists. The moving major tag (v0) does not trigger this.
+# Publishing mcpcheck to npm.
+#
+# Triggers:
+#   - pushing (or publishing a GitHub release for) a tag like v0.3.2
+#   - "Run workflow" on the Actions tab (publishes the version in package.json on main)
+#
+# How it publishes, in order of preference:
+#   1. Trusted publishing (OIDC, no stored token): set the repository variable
+#      NPM_TRUSTED_PUBLISHING to "true" once a trusted publisher for this workflow
+#      (release.yml) is configured on npmjs.com. npm adds provenance automatically.
+#   2. Staged publishing: with an NPM_TOKEN secret, the version is staged and only goes
+#      public after a maintainer approves it on npmjs.com (Staged Packages) with 2FA.
+#      This is also how the very first version is created, since trusted publishing
+#      needs the package to exist already.
+#   3. Neither configured: npm is skipped; the GitHub release is still created.
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
 
 permissions:
   contents: write
-  id-token: write # npm provenance
+  id-token: write # OIDC for npm trusted publishing
 
 jobs:
   publish:
@@ -23,17 +37,27 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Tag matches package.json version
+        if: github.event_name == 'push'
         run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
+      - name: Use a recent npm (trusted and staged publishing need npm 11.15+)
+        run: npm install -g npm@latest && npm --version
       - name: Publish to npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TRUSTED: ${{ vars.NPM_TRUSTED_PUBLISHING }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::notice::NPM_TOKEN secret not set; skipping npm publish (the GitHub release is still created)."
+          if [ "$TRUSTED" = "true" ]; then
+            echo "Publishing with npm trusted publishing (OIDC)."
+            unset NODE_AUTH_TOKEN
+            npm publish --access public
+          elif [ -n "$NODE_AUTH_TOKEN" ]; then
+            echo "Staging with NPM_TOKEN. Approve it on npmjs.com > Staged Packages (2FA) to make it public."
+            npm stage publish
           else
-            npm publish --provenance --access public
+            echo "::notice::No trusted publisher or NPM_TOKEN configured; skipping npm (the GitHub release is still created)."
           fi
       - name: GitHub release
+        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         # Skip when the release was already published from the GitHub web UI (which also creates the tag).
